@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UR Wildlife Hunger Games</title>
+  <meta name="description" content="A small River Campus wildlife survival game for EcoReps.">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="site-title" href="#top">UR Wildlife Hunger Games</a>
+    <nav>
+      <a href="#animals">Animals</a>
+      <a href="#sources">Sources</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="intro card">
+      <p class="small-label">SUST 304 • ECOREPS</p>
+      <h1>River Campus works pretty well for us.</h1>
+      <p class="intro-text">
+        It does not work the same way for everything living here. Pick an animal and try to get through the part of the year that is hardest for it. Some things are up to you. A lot of things are not.
+      </p>
+      <a class="button primary" href="#animals">Pick an animal</a>
+    </section>
+
+    <section id="animals" class="section-block">
+      <div class="section-heading">
+        <div>
+          <p class="small-label">CHOOSE ONE</p>
+          <h2>Who are you?</h2>
+        </div>
+        <p>Each animal has its own game. It is not the same five problems with a different animal pasted on top.</p>
+      </div>
+
+      <div class="animal-grid">
+        <button class="animal-card" data-animal="squirrel" type="button">
+          <span class="animal-icon" aria-hidden="true">🐿️</span>
+          <span class="animal-name">Eastern gray squirrel</span>
+          <span class="animal-story">Everything I Buried</span>
+          <span class="animal-desc">Food caches, mature trees, broken-up canopy, traffic, and winter.</span>
+        </button>
+
+        <button class="animal-card" data-animal="goose" type="button">
+          <span class="animal-icon" aria-hidden="true">🪿</span>
+          <span class="animal-name">Canada goose</span>
+          <span class="animal-story">Against the Current</span>
+          <span class="animal-desc">A mate, a nest, goslings, a lot of grass, and a lot of people who do not want you on the grass.</span>
+        </button>
+
+        <button class="animal-card" data-animal="warbler" type="button">
+          <span class="animal-icon" aria-hidden="true">🐦</span>
+          <span class="animal-name">Black-throated green warbler</span>
+          <span class="animal-story">False Horizons</span>
+          <span class="animal-desc">One migration stop. Glass, lights, insects, trees, and not much room for mistakes.</span>
+        </button>
+
+        <button class="animal-card" data-animal="turtle" type="button">
+          <span class="animal-icon" aria-hidden="true">🐢</span>
+          <span class="animal-name">Common snapping turtle</span>
+          <span class="animal-story">Beneath the Surface</span>
+          <span class="animal-desc">A long life in the water, until nesting season makes you cross everything humans built around it.</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="game" class="game-wrap hidden" aria-live="polite">
+      <div class="game-topline">
+        <button id="backBtn" class="text-button" type="button">← pick a different animal</button>
+        <span id="roundCounter">Round 1 of 6</span>
+      </div>
+
+      <div class="game-grid">
+        <aside class="stats-card card">
+          <p id="speciesLabel" class="small-label">EASTERN GRAY SQUIRREL</p>
+          <h2 id="playerName">Your squirrel</h2>
+          <p id="storyLabel" class="story-label">Everything I Buried</p>
+
+          <div id="nameBox" class="name-box">
+            <label id="namePrompt" for="nameInput">Name your squirrel</label>
+            <div class="name-row">
+              <input id="nameInput" type="text" maxlength="22" placeholder="optional, but you might get attached">
+              <button id="saveNameBtn" class="button small" type="button">Save</button>
+            </div>
+          </div>
+
+          <div id="statsList" class="stats-list"></div>
+          <p class="tiny-note">The numbers are game mechanics, not real survival probabilities.</p>
+        </aside>
+
+        <section class="scenario-card card">
+          <div id="scenarioView">
+            <p id="placeLabel" class="small-label">SEPTEMBER • RIVER CAMPUS</p>
+            <h2 id="roundTitle">You need food for winter.</h2>
+            <p id="roundText" class="scenario-text"></p>
+            <div id="choiceList" class="choice-list"></div>
+          </div>
+
+          <div id="outcomeView" class="hidden">
+            <p id="outcomeLabel" class="small-label">WHAT HAPPENED</p>
+            <h2 id="outcomeTitle"></h2>
+            <p id="outcomeText" class="scenario-text"></p>
+            <div id="impactBox" class="impact-box"></div>
+            <button id="nextBtn" class="button primary" type="button">Next</button>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section id="ending" class="ending card hidden" aria-live="polite">
+      <p class="small-label">SURVIVAL REPORT</p>
+      <h2 id="endingTitle"></h2>
+      <p id="endingText" class="ending-text"></p>
+      <div id="endingStats" class="ending-stats"></div>
+      <div class="report-grid">
+        <div>
+          <h3>What kept coming up</h3>
+          <ul id="pressureList"></ul>
+        </div>
+        <div>
+          <h3>What could help</h3>
+          <p id="helpText"></p>
+        </div>
+      </div>
+      <button id="againBtn" class="button primary" type="button">Try another animal</button>
+    </section>
+
+    <section class="about card">
+      <p class="small-label">WHY THIS GAME</p>
+      <h2>The point is not that humans are evil and every animal is helpless.</h2>
+      <p>
+        A campus can have trees, lawns, a river, and plenty of wildlife and still be difficult to move through depending on what you are. Some species do really well around people. Sometimes that is exactly why people start seeing them as a problem. The choices in this game are simplified, but the pressures behind them are real.
+      </p>
+    </section>
+
+    <section id="sources" class="sources card">
+      <details>
+        <summary>Sources + game notes</summary>
+        <p>
+          This is a classroom simulation. The point values, random event chances, and individual outcomes are invented for gameplay. They should not be read as measured wildlife survival rates on River Campus.
+        </p>
+        <p>
+          The black-throated green warbler has a direct River Campus connection: Smash the Crash documented one that collided with the Computer Studies Building. The other scenarios use New York and urban wildlife research but are not claims that each exact event happened at UR.
+        </p>
+        <ul>
+          <li><a href="https://www.smashthecrashroc.com/collisions/" target="_blank" rel="noreferrer">Smash the Crash — bird collisions in Rochester</a></li>
+          <li><a href="https://www.smashthecrashroc.com/projects/" target="_blank" rel="noreferrer">Smash the Crash — River Campus monitoring project</a></li>
+          <li><a href="https://www.allaboutbirds.org/guide/Black-throated_Green_Warbler/lifehistory" target="_blank" rel="noreferrer">Cornell Lab — Black-throated Green Warbler life history</a></li>
+          <li><a href="https://www.allaboutbirds.org/news/why-birds-hit-windows-and-how-you-can-help-prevent-it/" target="_blank" rel="noreferrer">Cornell Lab — why birds hit windows</a></li>
+          <li><a href="https://dec.ny.gov/nature/animals-fish-plants/nuisance-wildlife-species/canada-geese" target="_blank" rel="noreferrer">NYSDEC — Canada geese in human-dominated landscapes</a></li>
+          <li><a href="https://extapps.dec.ny.gov/docs/wildlife_pdf/geese.pdf" target="_blank" rel="noreferrer">NYSDEC — Canada goose biology and management</a></li>
+          <li><a href="https://www.eaglehill.us/URNAonline2/access-pages/088-McGovern-accesspage.shtml" target="_blank" rel="noreferrer">Urban Naturalist — gray squirrel nest trees and canopy connectivity in Syracuse</a></li>
+          <li><a href="https://pubmed.ncbi.nlm.nih.gov/40395440/" target="_blank" rel="noreferrer">Journal study — road mortality in eastern gray squirrels in Syracuse</a></li>
+          <li><a href="https://dec.ny.gov/nature/animals-fish-plants/amphibians-reptiles" target="_blank" rel="noreferrer">NYSDEC — turtles and road crossings</a></li>
+          <li><a href="https://dec.ny.gov/sites/default/files/2024-08/junjul24consmag.pdf" target="_blank" rel="noreferrer">NYS Conservationist — snapping turtle life history</a></li>
+          <li><a href="https://dec.ny.gov/things-to-do/freshwater-fishing/learn-to-fish/being-a-responsible-angler" target="_blank" rel="noreferrer">NYSDEC — discarded fishing line and wildlife</a></li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <footer>
+    <p>Olivia Guadalupe + Mindy Zou • SUST 304 EcoReps • Fall 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
